@@ -1,24 +1,30 @@
 /* =========================================================================
-   Design tokens: soft K-fashion pastels, near-black ink
+   Design tokens: StyleFit "Emerald & Saffron"
+   Every text/background pair below was checked for WCAG AA contrast (≥ 4.5:1).
    ========================================================================= */
 :root {
-  --ink: #1d1a2b;
-  --ink-soft: #5d5870;
-  --bg: #fbf8f5;
+  --ink: #16211e;
+  --ink-soft: #55625d; /* 5.8:1 on --bg */
+  --bg: #f7f3ea; /* warm ivory */
   --surface: #ffffff;
-  --line: #ece6df;
-  --pink: #ffd6e0;
-  --pink-deep: #c23a62; /* text-safe pink (≥ 4.5:1 on white) */
-  --lilac: #e6e0fb;
-  --butter: #fbeaae;
-  --mint: #d9efe3;
-  --art-bg: #f4eee7;
+  --line: #e6e0d2;
+  --brand: #0d4a42; /* emerald: header, primary buttons, prices (10:1 with white) */
+  --brand-deep: #0a3832; /* announcement bar, footer */
+  --brand-mid: #0f6b5e;
+  --brand-soft: #e7f2ee; /* selected option background */
+  --accent: #ffc145; /* saffron: only ever a background behind dark text (6.3:1 with --brand) */
+  --accent-ink: #b4480a; /* burnt orange that is safe as text or behind white text (5.4:1) */
+  --tint-mint: #dcefe8; /* product-tile backgrounds */
+  --tint-peach: #fdebd2;
+  --tint-rose: #f4e1e6;
+  --tint-sky: #e3e6f3;
+  --art-bg: var(--tint-mint);
   --error: #b3261e;
   --success: #2e7553;
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(29, 26, 43, 0.05), 0 8px 24px rgba(29, 26, 43, 0.06);
-  --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink);
+  --shadow: 0 1px 2px rgba(10, 56, 50, 0.06), 0 8px 24px rgba(10, 56, 50, 0.08);
+  --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--brand);
   --header-h: 64px;
   font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   color: var(--ink);
@@ -132,18 +138,18 @@ select {
   gap: 0.4rem;
   min-height: 48px;
   padding: 0.65rem 1.5rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--brand);
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(29, 26, 43, 0.18);
+  box-shadow: 0 6px 16px rgba(10, 56, 50, 0.25);
 }
 .button:disabled {
   opacity: 0.6;
@@ -155,7 +161,7 @@ select {
 }
 .button-secondary {
   background: transparent;
-  color: var(--ink);
+  color: var(--brand);
 }
 .button-danger {
   background: var(--error);
@@ -199,46 +205,80 @@ select {
 .announcement {
   margin: 0;
   padding: 0.4rem 1rem;
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand-deep);
+  color: var(--accent);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
 }
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: var(--brand);
+  box-shadow: 0 2px 12px rgba(10, 56, 50, 0.25);
 }
 .header-inner {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: var(--header-h);
+  color: #fff;
+}
+/* Everything in the bar is white on emerald… */
+.header-inner a,
+.header-inner .icon-button,
+.main-nav .has-menu > button {
+  color: #fff;
+}
+/* …except the dropdown panels, which stay white with dark text. */
+.header-inner .dropdown a {
+  color: var(--ink);
+}
+.header-inner :focus-visible,
+.header-inner .search-form:focus-within {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.header-inner .icon-button:hover,
+.header-inner .icon-link:hover,
+.header-inner .icon-link.active,
+.main-nav a:hover,
+.main-nav a.active,
+.main-nav .has-menu > button:hover,
+.main-nav .has-menu > button[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+.header-inner .dropdown a:hover {
+  background: var(--brand-soft);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: 44px;
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
   text-decoration: none;
   color: var(--ink);
   min-width: 0;
 }
-.brand span {
+.brand-name {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* "Fit" in saffron on the dark bars; the deeper orange on white (the phone menu). */
+.brand-accent {
+  color: var(--accent-ink);
+}
+.header-inner .brand-accent,
+.site-footer .brand-accent {
+  color: var(--accent);
+}
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   flex: none;
   transition: transform 0.2s ease;
 }
@@ -271,10 +311,6 @@ select {
   font-weight: 600;
   font-size: 0.92rem;
 }
-.icon-link:hover,
-.icon-link.active {
-  background: var(--bg);
-}
 .account-text {
   display: none;
 }
@@ -285,8 +321,8 @@ select {
   height: 1.35rem;
   padding: 0 0.35rem;
   border-radius: 999px;
-  background: var(--pink);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--brand);
   font-size: 0.75rem;
   font-weight: 800;
 }
@@ -323,6 +359,20 @@ select {
   cursor: pointer;
   border-radius: 999px;
 }
+/* In the emerald bar: a solid white search box with a saffron search button, marketplace-style. */
+.header-inner .search-form {
+  background: #fff;
+  border-color: #fff;
+  border-radius: 12px;
+  padding-right: 3px;
+}
+.header-inner .search-form button {
+  width: 40px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--brand);
+}
 .search-form:focus-within {
   box-shadow: var(--focus);
 }
@@ -348,12 +398,6 @@ select {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-}
-.main-nav a:hover,
-.main-nav a.active,
-.main-nav .has-menu > button:hover,
-.main-nav .has-menu > button[aria-expanded='true'] {
-  background: var(--bg);
 }
 .has-menu {
   position: relative;
@@ -399,7 +443,7 @@ select {
   color: var(--ink);
 }
 .drawer::backdrop {
-  background: rgba(29, 26, 43, 0.45);
+  background: rgba(10, 56, 50, 0.5);
 }
 .drawer[open] {
   animation: slide-in 0.2s ease-out;
@@ -473,7 +517,8 @@ select {
   color: var(--ink-soft);
 }
 .bottom-nav a.active {
-  color: var(--ink);
+  color: var(--brand);
+  box-shadow: inset 0 3px 0 var(--accent);
 }
 .bottom-nav a.active svg {
   stroke-width: 2.6;
@@ -481,10 +526,18 @@ select {
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--brand-deep);
+  color: #cfe3dc; /* 9.6:1 on the footer */
   padding: 2rem 0 5.5rem;
   font-size: 0.9rem;
+}
+.site-footer a,
+.site-footer .brand {
+  color: #fff;
+}
+.site-footer .muted,
+.site-footer .footer-note {
+  color: #cfe3dc;
 }
 .footer-grid {
   display: grid;
@@ -498,7 +551,7 @@ select {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-soft);
+  color: var(--accent);
 }
 .site-footer li a {
   display: inline-block;
@@ -506,8 +559,10 @@ select {
 }
 .footer-note {
   margin-top: 1.5rem;
-  color: var(--ink-soft);
   font-size: 0.8rem;
+}
+.site-footer :focus-visible {
+  box-shadow: 0 0 0 3px var(--accent);
 }
 
 /* =========================================================================
@@ -517,11 +572,29 @@ select {
   display: grid;
   gap: 1rem;
   align-items: center;
-  padding: 0.5rem 0 1.5rem;
+  margin-bottom: 1rem;
+  padding: 1.5rem 1.25rem 0.5rem;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  /* ends on --brand-mid, so the light text stays ≥ 4.5:1 wherever it lands on the gradient */
+  background: linear-gradient(125deg, var(--brand-deep) 0%, var(--brand) 45%, var(--brand-mid) 100%);
+  box-shadow: 0 14px 34px rgba(10, 56, 50, 0.25);
+}
+.hero .lead {
+  color: #dcefe8;
+}
+.hero .button-secondary {
+  color: #fff;
+  border-color: #fff;
+}
+.hero :focus-visible {
+  box-shadow: 0 0 0 3px var(--accent);
 }
 .eyebrow {
   display: inline-block;
-  background: var(--pink);
+  background: var(--accent);
+  color: var(--brand);
   padding: 0.25rem 0.8rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -544,7 +617,7 @@ select {
 }
 .hero-art {
   position: relative;
-  height: 300px;
+  height: 240px;
   max-width: 480px;
   width: 100%;
   justify-self: center;
@@ -552,15 +625,15 @@ select {
 .hero-blob {
   position: absolute;
   inset: 6% 4%;
-  border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%;
-  background: radial-gradient(circle at 30% 30%, var(--pink), transparent 60%),
-    radial-gradient(circle at 75% 70%, var(--lilac), transparent 60%), var(--butter);
+  border-radius: 50%;
+  /* a soft white glow; saffron on emerald mixed into a muddy olive */
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08) 55%, transparent 70%);
 }
 .hero-tee,
 .hero-skirt {
   position: absolute;
   height: 82%;
-  filter: drop-shadow(0 12px 18px rgba(29, 26, 43, 0.15));
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.35));
 }
 .hero-tee {
   left: 2%;
@@ -590,8 +663,11 @@ select {
   color: var(--ink-soft);
   text-align: center;
 }
+.perks li {
+  border-top: 3px solid var(--accent);
+}
 .perks strong {
-  color: var(--ink);
+  color: var(--brand);
   font-size: 0.85rem;
 }
 
@@ -626,10 +702,10 @@ select {
   aspect-ratio: 1;
   padding: 0.5rem;
   border-radius: var(--radius-sm);
-  background: var(--pink);
+  background: var(--tint-mint);
 }
 .category-tile:nth-child(2) .category-art {
-  background: var(--lilac);
+  background: var(--tint-peach);
 }
 .category-name {
   font-weight: 800;
@@ -646,9 +722,10 @@ select {
   min-height: 34px;
   padding: 0 0.7rem;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--brand-soft);
+  color: var(--brand);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -674,25 +751,21 @@ select {
   margin: 1rem 0;
   padding: 1.5rem;
   border-radius: 24px;
-  background: var(--ink);
-  color: #fff;
+  background: linear-gradient(120deg, #ffd88a 0%, var(--tint-peach) 100%);
+  color: var(--ink);
 }
 .promo .eyebrow {
-  color: var(--ink);
+  background: var(--brand);
+  color: #fff;
 }
 .promo p {
-  color: #d9d5e6;
-}
-.promo .button {
-  background: #fff;
-  color: var(--ink);
-  border-color: #fff;
+  color: #3d4a45; /* ≥ 6.8:1 across the whole gradient */
 }
 .promo-art {
   width: 100%;
   max-width: 260px;
   justify-self: center;
-  background: radial-gradient(circle at 50% 45%, #3b3552, transparent 70%);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.85), transparent 70%);
   border-radius: var(--radius);
 }
 
@@ -738,8 +811,8 @@ select {
   font-weight: 600;
 }
 .filter-chip[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
 }
 .sort-control {
@@ -789,13 +862,26 @@ select {
   border-radius: var(--radius-sm);
   background: var(--art-bg);
 }
+/* Tiles cycle through four tints, so a grid reads like a colourful catalogue. */
+li:nth-child(4n + 2) > .product-card .product-art,
+li:nth-child(4n + 2) > .studio-card .product-art {
+  background: var(--tint-peach);
+}
+li:nth-child(4n + 3) > .product-card .product-art,
+li:nth-child(4n + 3) > .studio-card .product-art {
+  background: var(--tint-rose);
+}
+li:nth-child(4n + 4) > .product-card .product-art,
+li:nth-child(4n + 4) > .studio-card .product-art {
+  background: var(--tint-sky);
+}
 .tag {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: var(--ink);
+  border-radius: 6px;
+  background: var(--accent-ink);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -815,7 +901,12 @@ select {
 .product-price {
   margin-top: auto;
   padding-top: 0.25rem;
-  font-weight: 800;
+  font-weight: 900;
+  font-size: 1.08rem;
+  color: var(--brand);
+}
+.product-card:hover {
+  box-shadow: 0 12px 28px rgba(10, 56, 50, 0.14);
 }
 
 /* =========================================================================
@@ -835,8 +926,9 @@ select {
   background: var(--art-bg);
 }
 .price-large {
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--brand);
 }
 .details-list {
   display: grid;
@@ -856,8 +948,8 @@ select {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--pink);
-  box-shadow: inset 0 0 0 2px var(--pink-deep);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
 }
 .status {
   min-height: 1.5rem;
@@ -915,8 +1007,8 @@ select {
   font-weight: 700;
 }
 .chip input:checked + span {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
 }
 .chip:has(input:focus-visible) span,
@@ -941,9 +1033,9 @@ select {
   text-align: center;
 }
 .option-card:has(input:checked) {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-  background: #faf5ff;
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+  background: var(--brand-soft);
 }
 .option-label {
   font-weight: 700;
@@ -1306,9 +1398,9 @@ select {
    Making customization easy to find
    ========================================================================= */
 .button-accent {
-  background: var(--pink);
-  border-color: var(--ink);
-  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--brand);
 }
 .button svg {
   width: 20px;
@@ -1323,7 +1415,8 @@ select {
   margin-top: 0.4rem;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--tint-peach);
+  color: var(--accent-ink);
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -1341,7 +1434,8 @@ select {
   padding: 1rem;
   margin: 0 0 1.25rem;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, var(--pink), var(--lilac));
+  background: linear-gradient(120deg, var(--tint-mint), var(--tint-peach));
+  border: 1.5px solid rgba(13, 74, 66, 0.12);
 }
 .make-it-yours h2 {
   font-size: 1.05rem;
@@ -1405,7 +1499,7 @@ select {
   padding: 1rem;
   margin-bottom: 2rem;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, var(--butter), var(--pink));
+  background: linear-gradient(120deg, #ffd88a, var(--tint-peach) 55%, var(--tint-mint));
   box-shadow: var(--shadow);
   text-decoration: none;
 }
@@ -1472,7 +1566,8 @@ select {
 .studio-go {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--accent);
+  color: var(--brand);
   font-size: 0.85rem;
   font-weight: 800;
   white-space: nowrap;
@@ -1486,7 +1581,7 @@ select {
     display: inline;
   }
   .brand {
-    font-size: 1.05rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -1542,7 +1637,15 @@ select {
   }
   .hero {
     grid-template-columns: 1.1fr 1fr;
-    padding: 1.5rem 0 2.5rem;
+    padding: 1.5rem 3rem;
+    margin-bottom: 1.5rem;
+  }
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+  :root {
+    --header-h: 72px;
   }
   .hero-art {
     height: 420px;

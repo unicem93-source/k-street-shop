@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { BRAND_NAME } from '../brand';
+import { BRAND_NAME, BRAND_WORDMARK } from '../brand';
 import { CATEGORIES, CUSTOM_TEE_ID, type Category, type Style } from '../data/products';
 import { FREE_SHIPPING_THRESHOLD } from '../lib/cart';
 import { formatPrice } from '../lib/money';
@@ -23,11 +23,11 @@ export function BrandMark({ className = 'brand-mark' }: { className?: string }) 
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" className={className} data-testid="brand-mark">
       <defs>
         <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffd6e0" />
-          <stop offset="1" stopColor="#e6e0fb" />
+          <stop offset="0" stopColor="#ffd36b" />
+          <stop offset="1" stopColor="#f5a623" />
         </linearGradient>
       </defs>
-      <rect x="4" y="4" width="56" height="56" rx="17" fill={`url(#${gradient})`} stroke="#1d1a2b" strokeWidth="2.6" />
+      <rect x="4" y="4" width="56" height="56" rx="17" fill={`url(#${gradient})`} stroke="#ffffff" strokeWidth="2.6" />
       <rect
         x="9.5"
         y="9.5"
@@ -35,14 +35,14 @@ export function BrandMark({ className = 'brand-mark' }: { className?: string }) 
         height="45"
         rx="12"
         fill="none"
-        stroke="#1d1a2b"
-        strokeOpacity="0.45"
+        stroke="#0d4a42"
+        strokeOpacity="0.55"
         strokeWidth="1.4"
         strokeDasharray="3 2.6"
       />
-      <path d="M31 16 Q31 33 47 33 Q31 33 31 50 Q31 33 15 33 Q31 33 31 16 Z" fill="#1d1a2b" />
-      <path d="M45 14 Q45 20 51 20 Q45 20 45 26 Q45 20 39 20 Q45 20 45 14 Z" fill="#1d1a2b" />
-      <circle cx="19" cy="46" r="2.2" fill="#1d1a2b" />
+      <path d="M31 16 Q31 33 47 33 Q31 33 31 50 Q31 33 15 33 Q31 33 31 16 Z" fill="#0d4a42" />
+      <path d="M45 14 Q45 20 51 20 Q45 20 45 26 Q45 20 39 20 Q45 20 45 14 Z" fill="#0d4a42" />
+      <circle cx="19" cy="46" r="2.2" fill="#0d4a42" />
     </svg>
   );
 }
@@ -51,7 +51,10 @@ function BrandLink() {
   return (
     <Link to="/" className="brand">
       <BrandMark />
-      <span>{BRAND_NAME}</span>
+      <span className="brand-name">
+        {BRAND_WORDMARK[0]}
+        <span className="brand-accent">{BRAND_WORDMARK[1]}</span>
+      </span>
     </Link>
   );
 }

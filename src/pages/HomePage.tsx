@@ -30,7 +30,7 @@ export function HomePage() {
             {BRAND_NAME}.
           </p>
           <div className="hero-actions">
-            <Link to="/shop" className="button">
+            <Link to="/shop" className="button button-accent">
               Shop the drop
             </Link>
             <Link to="/customize" className="button button-secondary">
