@@ -168,16 +168,16 @@ Errors appear next to each field after submitting, and focus moves to the first 
 3. **Playwright end-to-end tests** pass for: navigation menus, browsing/filtering/search, customizer for tees and skirts (each option changes preview **and** price), cart totals, checkout validation, accounts, and mobile layout.
 4. No raster images: all product art is SVG. Production JS under 110 KB gzipped.
 5. Lighthouse mobile scores ≥ 90 for Performance and Accessibility.
-6. Deployed on Netlify's free tier; deep links (e.g. `/product/satin-slip-midi`) load directly.
+6. Deployed on Vercel's free (Hobby) plan; deep links (e.g. `/product/satin-slip-midi`) load directly.
 
 ### Tech choices
-React + Vite + TypeScript, React Router, plain CSS (no UI library), Web Crypto (PBKDF2) for demo password hashing, Vitest, Playwright, Netlify.
+React + Vite + TypeScript, React Router, plain CSS (no UI library), Web Crypto (PBKDF2) for demo password hashing, Vitest, Playwright, Vercel.
 
 ---
 
 ## 2. Running the project
 
-Requires Node.js 22.22 or newer (developed on Node 24).
+Requires Node.js 24 (pinned as `24.x` in `package.json`, which Vercel also uses for builds).
 
 ```bash
 npm install                        # install dependencies
@@ -207,7 +207,7 @@ src/
   pages/                One component per route (home, shop, product, studio, customize, cart,
                         checkout, confirmation, login, sign up, account, 404)
 e2e/                    Playwright tests
-netlify.toml            Build settings + SPA fallback for deep links
+vercel.json             Build settings, SPA rewrite for deep links, cache + security headers
 ```
 
 ## 4. Testing strategy
@@ -220,14 +220,20 @@ netlify.toml            Build settings + SPA fallback for deep links
 - E2E expected prices are written out by hand, not imported from the app, so tests independently check the PRD.
 - A shared fixture fails any E2E test if the page throws an uncaught error.
 
-## 5. Deploying to Netlify (free)
+## 5. Deploying to Vercel (free)
 
 1. Push this folder to a GitHub repository.
-2. In Netlify: **Add new site → Import an existing project →** pick the repo.
-3. Netlify reads `netlify.toml` automatically (build `npm run build`, publish `dist`, Node 24). Click **Deploy**.
-4. Check a deep link such as `/product/satin-slip-midi` loads directly.
+2. In Vercel: **Add New… → Project →** import the GitHub repo. A free Hobby account is enough.
+3. Vercel reads `vercel.json` (framework Vite, build `npm run build`, output `dist`) and the Node version from `package.json` (`24.x`). Leave the settings as they are and click **Deploy**.
+4. Check a deep link such as `/product/satin-slip-midi` loads directly, and that an unknown URL shows the app's "Page not found" page.
 
-Alternative without Git: run `npm run build` and drag the `dist` folder onto Netlify's "Deploy manually" area, after adding a `dist/_redirects` file containing `/*  /index.html  200` (drag-and-drop deploys don't read `netlify.toml`).
+Every push to `main` redeploys the live site; every pull request gets its own preview URL.
+
+**What `vercel.json` does**
+- `rewrites`: any URL without a matching file is served `index.html` (status 200), and React Router shows the right page. Without it, opening or refreshing `/product/…` would give Vercel's own 404. Real files (`/assets/*.js`, `/favicon.svg`) are served first, so they are not rewritten.
+- `headers`: hashed files in `/assets/` are cached for a year (`immutable`; new builds get new filenames), plus `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
+
+Alternative without Git: install the Vercel CLI (`npm i -g vercel`) and run `vercel --prod` in this folder; it uses the same `vercel.json`.
 
 ## 6. Key decisions (interview notes)
 
