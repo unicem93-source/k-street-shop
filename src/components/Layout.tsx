@@ -360,7 +360,50 @@ function ScrollToTop() {
   return null;
 }
 
+/**
+ * Netlify's free plan adds a fixed "Powered by Netlify" badge in the bottom-right corner.
+ * It lives in its own frame, so our CSS can't move it. While it is visible we add space under
+ * the mobile tab bar (the --host-badge variable), so the badge never covers a tab.
+ * If the badge is switched off or dismissed, the space goes away again.
+ */
+const HOST_BADGE_ID = 'nl-badge-frame';
+const HOST_BADGE_SPACE = '64px';
+
+function useHostBadgeSpace() {
+  useEffect(() => {
+    let watched: HTMLElement | null = null;
+    const update = () => {
+      const badge = document.getElementById(HOST_BADGE_ID);
+      if (badge !== watched) {
+        badgeObserver.disconnect();
+        resizeObserver.disconnect();
+        watched = badge;
+        if (badge) {
+          badgeObserver.observe(badge, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+          resizeObserver.observe(badge);
+        }
+      }
+      const style = badge && getComputedStyle(badge);
+      const visible =
+        !!badge && badge.getBoundingClientRect().height > 0 && style!.display !== 'none' && style!.visibility !== 'hidden';
+      document.documentElement.style.setProperty('--host-badge', visible ? HOST_BADGE_SPACE : '0px');
+    };
+    const badgeObserver = new MutationObserver(update);
+    const resizeObserver = new ResizeObserver(update);
+    const bodyObserver = new MutationObserver(update); // the badge is injected after our page loads
+    bodyObserver.observe(document.body, { childList: true });
+    update();
+    return () => {
+      bodyObserver.disconnect();
+      badgeObserver.disconnect();
+      resizeObserver.disconnect();
+      document.documentElement.style.removeProperty('--host-badge');
+    };
+  }, []);
+}
+
 export function Layout() {
+  useHostBadgeSpace();
   return (
     <>
       <a href="#main" className="skip-link">

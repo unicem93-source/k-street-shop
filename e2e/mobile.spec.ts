@@ -49,6 +49,36 @@ test.describe('Mobile view (375px)', () => {
     await expect(cartCount(page)).toBeVisible();
   });
 
+  test('the host\'s "Powered by Netlify" badge never covers a tab', async ({ page }) => {
+    await page.goto('/');
+    const tabs = page.getByRole('navigation', { name: 'Quick links' }).getByRole('link');
+    const navHeight = async () => (await page.getByRole('navigation', { name: 'Quick links' }).boundingBox())!.height;
+    const normalHeight = await navHeight();
+
+    // Same frame id, size and position as the badge Netlify injects on free-plan sites.
+    await page.evaluate(() => {
+      const badge = document.createElement('iframe');
+      badge.id = 'nl-badge-frame';
+      badge.style.cssText = 'position:fixed;bottom:0;right:0;width:197px;height:64px;border:0;z-index:2147483645;background:#123';
+      document.body.append(badge);
+    });
+    await expect.poll(navHeight).toBeGreaterThan(normalHeight + 60);
+
+    // The element at the centre of every tab is the tab itself, not the badge.
+    for (const tab of await tabs.all()) {
+      const box = (await tab.boundingBox())!;
+      const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.textContent, [
+        box.x + box.width / 2,
+        box.y + box.height / 2,
+      ]);
+      expect(hit).toBe(await tab.textContent());
+    }
+
+    // Badge switched off or dismissed → the extra space goes away.
+    await page.evaluate(() => document.getElementById('nl-badge-frame')!.remove());
+    await expect.poll(navHeight).toBeCloseTo(normalHeight, 0);
+  });
+
   test('product page keeps Add to cart and Customize on screen (sticky bar above the tabs)', async ({ page }) => {
     await page.goto('/product/pleated-tennis-midi');
     const bar = page.getByTestId('product-actions');

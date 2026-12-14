@@ -20,6 +20,8 @@
   --shadow: 0 1px 2px rgba(29, 26, 43, 0.05), 0 8px 24px rgba(29, 26, 43, 0.06);
   --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink);
   --header-h: 64px;
+  /* Extra space at the bottom while the host's "Powered by Netlify" badge is on screen (set by Layout). */
+  --host-badge: 0px;
   font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -91,7 +93,7 @@ select {
 .site-main {
   flex: 1;
   padding-top: 1.25rem;
-  padding-bottom: 6rem; /* room for the mobile bottom tab bar */
+  padding-bottom: calc(6rem + var(--host-badge)); /* room for the mobile bottom tab bar */
 }
 .muted {
   color: var(--ink-soft);
@@ -454,7 +456,8 @@ select {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom);
+  /* The tabs sit above the host badge strip, so the badge never covers a tab. */
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--host-badge));
 }
 .bottom-nav a {
   display: flex;
@@ -479,7 +482,7 @@ select {
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--surface);
-  padding: 2rem 0 5.5rem;
+  padding: 2rem 0 calc(5.5rem + var(--host-badge));
   font-size: 0.9rem;
 }
 .footer-grid {
@@ -1367,7 +1370,7 @@ select {
 @media (max-width: 959px) {
   .product-actions {
     position: sticky;
-    bottom: calc(58px + env(safe-area-inset-bottom) + 0.5rem);
+    bottom: calc(58px + env(safe-area-inset-bottom) + var(--host-badge) + 0.5rem);
     z-index: 20;
     margin: 0 -0.6rem;
     padding: 0.6rem;
@@ -1531,10 +1534,10 @@ select {
   }
   .site-main {
     padding-top: 2rem;
-    padding-bottom: 4rem;
+    padding-bottom: calc(4rem + var(--host-badge));
   }
   .site-footer {
-    padding-bottom: 2rem;
+    padding-bottom: calc(2rem + var(--host-badge));
   }
   .hero {
     grid-template-columns: 1.1fr 1fr;
