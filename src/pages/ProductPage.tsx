@@ -102,7 +102,7 @@ function ProductDetails({ product }: { product: Product }) {
           <button type="button" className="button" onClick={handleAdd}>
             Add to cart
           </button>
-          <Link to={`/customize/${product.id}`} className="button button-secondary mobile-only">
+          <Link to={`/customize/${product.id}`} className="button button-accent mobile-only">
             Customize
           </Link>
         </div>

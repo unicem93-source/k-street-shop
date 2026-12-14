@@ -1,6 +1,6 @@
-# [Customized branding]: K-street Style Shop + T-shirt Customizer
+# StyleFit: K-street Style Shop + T-shirt Customizer
 
-> Portfolio project. [Customized branding] is a fictional brand. No real payments are taken, and demo accounts live only in your own browser.
+> Portfolio project. StyleFit is a fictional brand. No real payments are taken, and demo accounts live only in your own browser.
 
 ## 1. Product Requirements (PRD)
 
@@ -9,6 +9,8 @@ Build a fast, mobile-friendly clothing shop that feels like a real e-commerce si
 
 ### Style direction
 Inspired by general **Korean street-fashion trends** ("2027 drop" theme): oversized and boxy tees, cropped baby tees, varsity graphics, ribbon/coquette details, and **knee-length midi skirts** (pleated, denim, satin slip). All artwork is original SVG. **No idol names, likenesses, logos or copied outfits.**
+
+**Visual identity:** "Emerald & Saffron". A deep emerald header and footer, saffron call-to-action buttons and badges, a burnt-orange accent for tags, and product tiles that cycle through four soft tints, so the catalogue feels as rich as a big marketplace app without copying any marketplace's branding. The logo is a saffron "sparkle sticker" with stitched edges. All colours live as design tokens at the top of `src/styles.css`.
 
 ### Target user
 - **Shopper:** a trend-aware shopper, mostly on a phone, who wants to browse quickly, design a personalised tee, and optionally keep an account with order history.
@@ -245,5 +247,6 @@ Alternative without Git: install the Vercel CLI (`npm i -g vercel`) and run `ver
 - **Demo auth done responsibly.** Salted PBKDF2 hashes via Web Crypto, generic login errors, safe return-path redirects, a delete-account button, and a clear "don't use a real password" warning, while being honest that client-side auth is not real security.
 - **Accessible navigation.** Dropdowns are buttons with `aria-expanded`; the mobile menu is a native `<dialog>` (focus trap, Escape and inert background for free).
 - **SVG instead of images, drawn like flat-lay product photos.** Each garment is layered: drop shadow → fabric colour → print/text → seams, stitching, collar, buttons → light gradient and blurred creases → fabric grain (`feTurbulence` noise blended with `mix-blend-mode: overlay`; denim also gets a twill weave, satin a sheen). Because the light sits *on top of* the colour, any colour or print gets realistic shading for free, and the preview still updates instantly. Trade-off: it is stylised, not photographic; real photos would need a photographer and per-colour shots (or a photo-based "mask and recolour" approach).
+- **Theme through design tokens.** The redesign from pastels to "Emerald & Saffron" was mostly a change to the CSS variables at the top of `styles.css`, because components refer to roles (`--brand`, `--accent`, `--accent-ink`) rather than raw colours. Every text/background pair was checked against WCAG AA (4.5:1); for example, white text on the bright orange measured only 3.05:1, so tags use a deeper `#b4480a` (5.4:1).
 - **URL as state for filters and search.** Shareable and works with the Back button.
 - **Bug found during testing:** `useEffect(() => window.scrollTo(0, 0))` implicitly *returned* `scrollTo`'s Promise, which React then tried to call as a cleanup function, crashing every in-app navigation. Fixed with a block body `{ … }`.
