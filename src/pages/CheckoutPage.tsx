@@ -38,6 +38,12 @@ export function CheckoutPage() {
   }));
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  // Set when an order is placed. The cart is cleared straight away, but the router
+  // moves to the confirmation page a moment later, so without this flag the
+  // "Your cart is empty" screen would flash in between.
+  const [placed, setPlaced] = useState(false);
+
+  if (placed) return null;
 
   if (lines.length === 0) {
     return (
@@ -82,6 +88,7 @@ export function CheckoutPage() {
     });
     // Signed in: keep a copy in the account's order history (items + totals only, no address).
     if (user) saveOrder({ orderNumber, placedAt: new Date().toISOString(), lines, totals });
+    setPlaced(true);
     clear();
     navigate('/order-confirmation');
   };

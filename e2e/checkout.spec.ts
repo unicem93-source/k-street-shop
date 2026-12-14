@@ -80,5 +80,23 @@ test.describe('Checkout', () => {
       await page.reload();
       await expect(page.getByRole('heading', { name: 'No recent order' })).toBeVisible();
     });
+
+    test('placing an order never flashes the empty-cart screen', async ({ page }) => {
+      await fillValid(page);
+      // Record every page heading that appears, even for a single frame.
+      await page.evaluate(() => {
+        const seen: string[] = [];
+        (window as unknown as { seenHeadings: string[] }).seenHeadings = seen;
+        new MutationObserver(() => {
+          for (const h of document.querySelectorAll('h1')) seen.push(h.textContent ?? '');
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
+
+      await page.getByRole('button', { name: 'Place demo order' }).click();
+      await expect(page.getByRole('heading', { name: 'Thank you, Asha Rao!' })).toBeVisible();
+
+      const seen = await page.evaluate(() => (window as unknown as { seenHeadings: string[] }).seenHeadings);
+      expect(seen).not.toContain('Your cart is empty');
+    });
   });
 });
