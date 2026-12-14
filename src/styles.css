@@ -237,9 +237,13 @@ select {
   text-overflow: ellipsis;
 }
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex: none;
+  transition: transform 0.2s ease;
+}
+.brand:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.05); /* a little "sticker" wiggle */
 }
 .main-nav {
   display: none;
