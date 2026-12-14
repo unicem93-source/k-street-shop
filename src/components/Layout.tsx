@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { BRAND_NAME } from '../brand';
 import { CATEGORIES, CUSTOM_TEE_ID, type Category, type Style } from '../data/products';
@@ -12,13 +12,45 @@ import { BagIcon, BrushIcon, ChevronIcon, CloseIcon, GridIcon, HomeIcon, MenuIco
 export const styleHref = (category: Category, style: Style) =>
   style === 'custom' ? `/customize/${CUSTOM_TEE_ID}` : `/shop?category=${category}&style=${style}`;
 
+/**
+ * Brand logo: a pastel "sticker" with a stitched border and a Y2K sparkle.
+ * Same drawing as public/favicon.svg. Each copy gets its own gradient id, because the logo
+ * appears several times per page (header, mobile menu, footer).
+ */
+export function BrandMark({ className = 'brand-mark' }: { className?: string }) {
+  const gradient = `brand-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" className={className} data-testid="brand-mark">
+      <defs>
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffd6e0" />
+          <stop offset="1" stopColor="#e6e0fb" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="56" height="56" rx="17" fill={`url(#${gradient})`} stroke="#1d1a2b" strokeWidth="2.6" />
+      <rect
+        x="9.5"
+        y="9.5"
+        width="45"
+        height="45"
+        rx="12"
+        fill="none"
+        stroke="#1d1a2b"
+        strokeOpacity="0.45"
+        strokeWidth="1.4"
+        strokeDasharray="3 2.6"
+      />
+      <path d="M31 16 Q31 33 47 33 Q31 33 31 50 Q31 33 15 33 Q31 33 31 16 Z" fill="#1d1a2b" />
+      <path d="M45 14 Q45 20 51 20 Q45 20 45 26 Q45 20 39 20 Q45 20 45 14 Z" fill="#1d1a2b" />
+      <circle cx="19" cy="46" r="2.2" fill="#1d1a2b" />
+    </svg>
+  );
+}
+
 function BrandLink() {
   return (
     <Link to="/" className="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="brand-mark">
-        <rect width="32" height="32" rx="9" fill="currentColor" />
-        <path d="M9 10l4-2.5h6L23 10l3.5 3-2 3.5-2.5-1.2V25h-12v-9.7L7.5 16.5l-2-3.5z" fill="#ffd6e0" />
-      </svg>
+      <BrandMark />
       <span>{BRAND_NAME}</span>
     </Link>
   );
